@@ -1,0 +1,36 @@
+.chat-search-form {
+  width: 100%;
+  padding: 15px;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.chat-search-container {
+  display: flex;
+  align-items: center;
+  background-color: #3a3a3a;
+  border-radius: 20px;
+  padding: 10px 16px;
+  gap: 10px;
+}
+
+.chat-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.chat-search-input::placeholder {
+  color: #9b9b9b;
+}
+
+.chat-search-icon {
+  font-size: 18px;
+  color: #9b9b9b;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+

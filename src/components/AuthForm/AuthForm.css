@@ -1,0 +1,128 @@
+.auth-form-container {
+  background-color: #2a2a2a;
+  border-radius: 12px;
+  padding: 30px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.form-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.form-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #9b9b9b;
+  padding: 12px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  text-transform: lowercase;
+  transition: all 0.2s ease;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.form-tab:hover {
+  color: #ffffff;
+}
+
+.form-tab-active {
+  color: #ffffff;
+  border-bottom-color: #9b59b6;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-input {
+  background-color: #3a3a3a;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #6a6a6a;
+}
+
+.form-input:focus {
+  background-color: #4a4a4a;
+  border: 1px solid #9b59b6;
+}
+
+.form-submit-button {
+  background-color: #3a3a3a;
+  color: #2a2a2a;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 10px;
+}
+
+.form-submit-button:hover {
+  background-color: #4a4a4a;
+}
+
+.form-submit-button:active {
+  transform: scale(0.98);
+}
+
+.form-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-submit-button:disabled:active {
+  transform: none;
+}
+
+.form-message {
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.form-error {
+  background-color: #e74c3c;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+}
+
+.form-success {
+  background-color: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+  border: 1px solid rgba(46, 204, 113, 0.3);
+}
+

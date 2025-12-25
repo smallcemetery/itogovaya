@@ -1,0 +1,62 @@
+.message-input-container {
+  padding: 15px 20px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.message-input-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-tertiary);
+  border-radius: 25px;
+  padding: 10px 16px;
+  transition: background-color 0.3s ease;
+}
+
+.message-input-attach,
+.message-input-send {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.message-input-attach:hover,
+.message-input-send:hover {
+  color: var(--text-primary);
+}
+
+.message-input-attach:active,
+.message-input-send:active {
+  transform: scale(0.95);
+}
+
+.message-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 4px 0;
+  transition: color 0.3s ease;
+}
+
+.message-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.message-input-attach svg,
+.message-input-send svg {
+  width: 20px;
+  height: 20px;
+}
+

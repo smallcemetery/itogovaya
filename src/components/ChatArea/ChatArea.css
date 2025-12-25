@@ -1,0 +1,84 @@
+.chat-area {
+  flex: 1;
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+.chat-area-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  transition: color 0.3s ease;
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.chat-area-empty {
+  flex: 1;
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  transition: background-color 0.3s ease;
+}
+
+.chat-area-empty-content {
+  text-align: center;
+}
+
+.chat-area-empty-text {
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.chat-area-empty-link {
+  color: var(--text-primary);
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-area-empty-link:hover {
+  color: var(--accent-color);
+}
+
+.chat-area-empty-icon {
+  font-size: 18px;
+}
+
+/* Кастомный скроллбар для области чата */
+.chat-area-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-area-content::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.chat-area-content::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 4px;
+}
+
+.chat-area-content::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-hover);
+}
+

@@ -1,0 +1,27 @@
+.settings-page {
+  color: var(--text-primary);
+  width: 100%;
+  max-width: 600px;
+  transition: color 0.3s ease;
+}
+
+.settings-section {
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.settings-label {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.settings-section-logout {
+  margin-top: 60px;
+  margin-bottom: 20px;
+}
+
+
