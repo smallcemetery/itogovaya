@@ -13,7 +13,7 @@ const Search = () => {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Поиск:', searchQuery)
+    // search handler
   }
 
   return (
