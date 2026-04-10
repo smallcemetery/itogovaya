@@ -17,7 +17,7 @@ const LoginForm = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Авторизация:', formData)
+    // credentials intentionally not logged
   }
 
   return (

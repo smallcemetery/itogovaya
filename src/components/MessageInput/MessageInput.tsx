@@ -31,7 +31,7 @@ const MessageInput = ({ onSend }: MessageInputProps) => {
   }
 
   const handleAttach = () => {
-    console.log('Прикрепить файл')
+    // file attachment handler
   }
 
   return (

@@ -19,7 +19,7 @@ const RegisterForm = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Регистрация:', formData)
+    // credentials intentionally not logged
   }
 
   return (

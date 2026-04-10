@@ -159,7 +159,7 @@ const AuthForm = () => {
       } else {
         setError('Произошла ошибка при регистрации. Попробуйте позже.')
       }
-      console.error('Ошибка регистрации:', err)
+      // error already shown to user via setError
     } finally {
       setIsLoading(false)
     }
@@ -208,7 +208,7 @@ const AuthForm = () => {
       } else {
         setError('Произошла ошибка при авторизации. Проверьте данные и попробуйте снова.')
       }
-      console.error('Ошибка авторизации:', err)
+      // error already shown to user via setError
     } finally {
       setIsLoading(false)
     }

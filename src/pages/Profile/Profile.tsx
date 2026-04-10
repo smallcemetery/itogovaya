@@ -41,9 +41,19 @@ const Profile = () => {
     setShowCreateModal(true)
   }
 
+  const isValidImageUrl = (url: string): boolean => {
+    try {
+      const parsed = new URL(url)
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:'
+    } catch {
+      return false
+    }
+  }
+
   const handleSubmitPost = (e: React.FormEvent) => {
     e.preventDefault()
     if (newPostTitle.trim()) {
+      const sanitizedImage = newPostImage && isValidImageUrl(newPostImage) ? newPostImage : undefined
       const newPost: PostData = {
         id: Date.now().toString(),
         nickname: 'nickname',
@@ -51,7 +61,7 @@ const Profile = () => {
         likes: 0,
         comments: 0,
         createdAt: new Date().toLocaleDateString('ru-RU'),
-        image: newPostImage || undefined,
+        image: sanitizedImage,
       }
       setPosts((prev) => [newPost, ...prev])
       setNewPostTitle('')

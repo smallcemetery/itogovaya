@@ -14,16 +14,16 @@ const Settings = () => {
     }
   }
 
-  const handleLanguageChange = (value: string) => {
-    console.log('Language changed:', value)
+  const handleLanguageChange = (_value: string) => {
+    // language change handler
   }
 
-  const handleColorChange = (color: string) => {
-    console.log('Color changed:', color)
+  const handleColorChange = (_color: string) => {
+    // color change handler
   }
 
   const handleLogout = () => {
-    console.log('User logged out')
+    // logout handler
   }
 
   return (

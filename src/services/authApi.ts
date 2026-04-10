@@ -3,7 +3,7 @@ interface User {
   id: string
   name: string
   email: string
-  password: string
+  passwordHash: string
   dateOfBirth: string
 }
 
@@ -29,10 +29,23 @@ interface AuthResponse {
 }
 
 const STORAGE_KEY = 'mock_users'
-const TOKEN_PREFIX = 'mock_token_'
 
-const generateToken = (userId: string): string => {
-  return `${TOKEN_PREFIX}${userId}_${Date.now()}`
+const hashPassword = async (password: string): Promise<string> => {
+  const encoder = new TextEncoder()
+  const data = encoder.encode(password)
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data)
+  const hashArray = Array.from(new Uint8Array(hashBuffer))
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
+}
+
+const generateToken = (): string => {
+  const randomBytes = new Uint8Array(32)
+  crypto.getRandomValues(randomBytes)
+  const tokenBody = Array.from(randomBytes)
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('')
+  const expiry = Date.now() + 24 * 60 * 60 * 1000
+  return `${tokenBody}.${expiry}`
 }
 
 const getUsers = (): User[] => {
@@ -59,18 +72,20 @@ export const authApi = {
       throw new Error('Пользователь с таким email уже существует')
     }
 
+    const passwordHash = await hashPassword(data.password)
+
     const newUser: User = {
       id: `user_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`,
       name: data.name,
       email: data.email.toLowerCase(),
-      password: data.password, 
+      passwordHash,
       dateOfBirth: data.dateOfBirth,
     }
 
     users.push(newUser)
     saveUsers(users)
 
-    const token = generateToken(newUser.id)
+    const token = generateToken()
 
     return {
       token,
@@ -93,11 +108,12 @@ export const authApi = {
       throw new Error('Пользователь с таким email не найден')
     }
 
-    if (user.password !== data.password) {
+    const passwordHash = await hashPassword(data.password)
+    if (user.passwordHash !== passwordHash) {
       throw new Error('Неверный пароль')
     }
 
-    const token = generateToken(user.id)
+    const token = generateToken()
 
     return {
       token,

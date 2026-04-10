@@ -13,7 +13,7 @@ const ChatSearch = () => {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Поиск чатов:', searchQuery)
+    // chat search handler
   }
 
   return (
